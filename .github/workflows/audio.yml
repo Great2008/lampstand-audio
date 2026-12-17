@@ -22,17 +22,32 @@ jobs:
       books: ${{ steps.p.outputs.books }}
     steps:
       - id: p
+        env:
+          BOOKS_INPUT: ${{ inputs.books || 'all' }}
         run: |
-          node -e '
-          const input = process.argv[1].trim();
-          let list = [];
-          if (input === "all") list = [...Array(66).keys()];
-          else for (const part of input.split(",")) {
-            const [from, to] = part.split("-").map(Number);
-            for (let k = from; k <= (to ?? from); k++) list.push(k);
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const raw = process.env.BOOKS_INPUT || "all";
+          const input = raw.trim() || "all";
+          const list = new Set();
+
+          if (input.toLowerCase() === "all") {
+            for (let i = 0; i < 66; i++) list.add(i);
+          } else {
+            for (const part of input.split(",")) {
+              const match = part.trim().match(/^(\\d+)(?:-(\\d+))?$/);
+              if (!match) throw new Error(`Invalid book selection "${part}". Use all or values like 0-4,18,42.`);
+              const from = Number(match[1]);
+              const to = Number(match[2] ?? match[1]);
+              if (from > to || to > 65) throw new Error(`Invalid book range "${part}". Book numbers must be 0-65 and ranges must ascend.`);
+              for (let n = from; n <= to; n++) list.add(n);
+            }
           }
-          console.log("books=" + JSON.stringify(list));
-          ' "${{ inputs.books }}" >> "$GITHUB_OUTPUT"
+
+          const books = [...list].sort((a, b) => a - b);
+          if (books.length === 0) throw new Error("No books selected. Choose all or at least one book number.");
+          console.log("books=" + JSON.stringify(books));
+          console.log("Selected books: " + books.join(", "));
+          NODE
 
   audio:
     needs: plan
