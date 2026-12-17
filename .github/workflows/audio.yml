@@ -46,7 +46,7 @@ jobs:
           const books = [...list].sort((a, b) => a - b);
           if (books.length === 0) throw new Error("No books selected. Choose all or at least one book number.");
           console.log("books=" + JSON.stringify(books));
-          console.log("Selected books: " + books.join(", "));
+          console.error("Selected books: " + books.join(", "));
           NODE
 
   audio:
@@ -88,7 +88,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TEST: ${{ inputs.test && '1' || '0' }}
-        run: node scripts/make-audio.mjs ${{ matrix.book }} "${{ inputs.chapters }}"
+          CHAPTERS: ${{ inputs.chapters }}
+        run: node scripts/make-audio.mjs ${{ matrix.book }} "$CHAPTERS"
       - if: inputs.test
         uses: actions/upload-artifact@v4
         with:
