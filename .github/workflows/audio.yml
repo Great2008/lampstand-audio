@@ -34,7 +34,7 @@ jobs:
             for (let i = 0; i < 66; i++) list.add(i);
           } else {
             for (const part of input.split(",")) {
-              const match = part.trim().match(/^(\\d+)(?:-(\\d+))?$/);
+              const match = part.trim().match(/^(\d+)(?:-(\d+))?$/);
               if (!match) throw new Error(`Invalid book selection "${part}". Use all or values like 0-4,18,42.`);
               const from = Number(match[1]);
               const to = Number(match[2] ?? match[1]);
