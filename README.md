@@ -28,45 +28,43 @@ Open **[Actions → Make audio](https://github.com/Great2008/lampstand-audio/act
 
 ### Book indexes
 
-Book indexes start at **0** (Genesis) and end at **65** (Revelation).
+Book indexes start at **0** (Genesis) and end at **65** (Revelation). These indexes match the `BOOKS` array in `scripts/make-audio.mjs`.
 
 | Index | Book | Index | Book |
 | ---: | --- | ---: | --- |
-| 0 | Genesis | 33 | Micah |
-| 1 | Exodus | 34 | Nahum |
-| 2 | Leviticus | 35 | Habakkuk |
-| 3 | Numbers | 36 | Zephaniah |
-| 4 | Deuteronomy | 37 | Haggai |
-| 5 | Joshua | 38 | Zechariah |
-| 6 | Judges | 39 | Malachi |
-| 7 | Ruth | 40 | Matthew |
-| 8 | 1 Samuel | 41 | Mark |
-| 9 | 2 Samuel | 42 | Luke |
-| 10 | 1 Kings | 43 | John |
-| 11 | 2 Kings | 44 | Acts |
-| 12 | 1 Chronicles | 45 | Romans |
-| 13 | 2 Chronicles | 46 | 1 Corinthians |
-| 14 | Ezra | 47 | 2 Corinthians |
-| 15 | Nehemiah | 48 | Galatians |
-| 16 | Esther | 49 | Ephesians |
-| 17 | Job | 50 | Philippians |
-| 18 | Psalms | 51 | Colossians |
-| 19 | Proverbs | 52 | 1 Thessalonians |
-| 20 | Ecclesiastes | 53 | 2 Thessalonians |
-| 21 | Song of Solomon | 54 | 1 Timothy |
-| 22 | Isaiah | 55 | 2 Timothy |
-| 23 | Jeremiah | 56 | Titus |
-| 24 | Lamentations | 57 | Philemon |
-| 25 | Ezekiel | 58 | Hebrews |
-| 26 | Daniel | 59 | James |
-| 27 | Hosea | 60 | 1 Peter |
-| 28 | Joel | 61 | 2 Peter |
-| 29 | Amos | 62 | 1 John |
-| 30 | Obadiah | 63 | 2 John |
-| 31 | Jonah | 64 | 3 John |
-| 32 | **Jonah** | 65 | Revelation |
-
-**Correction note:** The canonical index mapping used by the script is the 66-book order in `scripts/make-audio.mjs`. Use that script as the source of truth if a displayed index table is ever changed.
+| 0 | Genesis | 33 | Nahum |
+| 1 | Exodus | 34 | Habakkuk |
+| 2 | Leviticus | 35 | Zephaniah |
+| 3 | Numbers | 36 | Haggai |
+| 4 | Deuteronomy | 37 | Zechariah |
+| 5 | Joshua | 38 | Malachi |
+| 6 | Judges | 39 | Matthew |
+| 7 | Ruth | 40 | Mark |
+| 8 | 1 Samuel | 41 | Luke |
+| 9 | 2 Samuel | 42 | John |
+| 10 | 1 Kings | 43 | Acts |
+| 11 | 2 Kings | 44 | Romans |
+| 12 | 1 Chronicles | 45 | 1 Corinthians |
+| 13 | 2 Chronicles | 46 | 2 Corinthians |
+| 14 | Ezra | 47 | Galatians |
+| 15 | Nehemiah | 48 | Ephesians |
+| 16 | Esther | 49 | Philippians |
+| 17 | Job | 50 | Colossians |
+| 18 | Psalms | 51 | 1 Thessalonians |
+| 19 | Proverbs | 52 | 2 Thessalonians |
+| 20 | Ecclesiastes | 53 | 1 Timothy |
+| 21 | Song of Solomon | 54 | 2 Timothy |
+| 22 | Isaiah | 55 | Titus |
+| 23 | Jeremiah | 56 | Philemon |
+| 24 | Lamentations | 57 | Hebrews |
+| 25 | Ezekiel | 58 | James |
+| 26 | Daniel | 59 | 1 Peter |
+| 27 | Hosea | 60 | 2 Peter |
+| 28 | Joel | 61 | 1 John |
+| 29 | Amos | 62 | 2 John |
+| 30 | Obadiah | 63 | 3 John |
+| 31 | Jonah | 64 | Jude |
+| 32 | Micah | 65 | Revelation |
 
 ### Recommended first test
 
