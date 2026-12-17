@@ -5,7 +5,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { join, resolve } from "node:path";
 
 const BOOKS = "Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",");
-const PIPER = resolve(process.env.PIPER_BIN || "piper/piper");
+const PIPER = process.env.PIPER_BIN || "piper";
 const MODEL = resolve(process.env.PIPER_MODEL || "voice/en_GB-alan-medium.onnx");
 const TEST = process.env.TEST === "1";
 
@@ -15,10 +15,10 @@ const gh = (...args) => execFileSync("gh", args, { stdio: ["ignore", "pipe", "in
 
 function speak(text, wav) {
   return new Promise((ok, fail) => {
-    const p = spawn(PIPER, ["--model", MODEL, "--output_file", wav], { stdio: ["pipe", "ignore", "ignore"] });
+    const p = spawn(PIPER, ["--model", MODEL, "--output_file", wav], { stdio: ["pipe", "ignore", "inherit"] });
     p.on("error", fail);
     p.on("close", (code) => (code === 0 ? ok() : fail(new Error(`Piper stopped with code ${code}`))));
-    p.stdin.end(text.replace(/\s+/g, " ").trim() + "\n");
+    p.stdin.end(text.replace(/\\s+/g, " ").trim() + "\n");
   });
 }
 async function synth(text, wav) {
