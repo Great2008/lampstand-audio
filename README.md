@@ -4,7 +4,7 @@ A GitHub Actions-powered pipeline for generating chapter-by-chapter **King James
 
 The pipeline uses **Piper TTS locally on GitHub Actions runners** and FFmpeg to produce compressed MP3 chapters. Generated audio is stored in GitHub Releases, organised by Bible book.
 
-> **Project status:** The local Piper workflow has passed a one-chapter test for Deuteronomy (book index `5`). The complete 66-book audio library is still being generated and verified. This repository is the audio-generation project; it does not mean audio playback has already been integrated into the Lampstand app.
+> **Project status (17 December 2026):** The complete KJV audio library has been generated and published. The repository currently contains **66 book releases, 1,189 chapter MP3 files, and a manifest for every book**. This is the audio-generation repository; audio playback has **not** yet been integrated into the Lampstand app.
 
 ## How it works
 
@@ -76,7 +76,17 @@ For a small test, select one book and one chapter, enable **Test run**, and run 
 
 When it succeeds, open the run's **Artifacts** section and download `audio-test-5`. Listen to the MP3 before starting a larger batch.
 
-For a normal generation run, turn **Test run** off. The workflow publishes to GitHub Releases.
+For a normal generation run, turn **Test run** off. The workflow publishes to GitHub Releases. Since the complete library is already published, use selective book or chapter runs for corrections or regeneration rather than rerunning `all` unnecessarily.
+
+## Published audio library status
+
+The current release audit found all 66 expected book releases, from Genesis (`book-00`) through Revelation (`book-65`). Together, these releases contain **1,189 chapter MP3 files** and **66 `manifest.json` files**. The chapter count matches the standard 66-book KJV chapter structure.
+
+- [Browse all book releases](https://github.com/Great2008/lampstand-audio/releases)
+- [View the latest successful workflow run](https://github.com/Great2008/lampstand-audio/actions/runs/49996363840)
+- [Open the audio-generation workflow](https://github.com/Great2008/lampstand-audio/actions/workflows/audio.yml)
+
+This inventory describes the published release assets. It does not by itself certify every recording's pronunciation, completeness at the verse level, audio quality, or redistribution rights. Run the integrity and listening checks described below before treating the library as production-ready.
 
 ## Output and release structure
 
@@ -108,7 +118,7 @@ The manifest is checkpointed after every five newly completed chapters and at th
 - Loudness processing: FFmpeg `loudnorm`
 - Pause between synthesized segments: 0.45 seconds
 - Chapter synthesis concurrency: up to 3 segments
-- Workflow book-job concurrency: up to 2 jobs
+- Workflow book-job concurrency: up to 4 jobs
 
 The workflow has a 330-minute job timeout. Actual generation time depends on book length and GitHub-hosted runner performance.
 
@@ -132,4 +142,5 @@ Temporary Bible data, voice files, WAV segments, and generated MP3s are created 
 - The source text is fetched from the KJV JSON repository configured in `scripts/fetch-bible.mjs`. Verify the source and its terms before redistribution.
 - Check the Piper voice model's current licence and permitted uses before distributing generated recordings. The fact that a model can be downloaded does not by itself grant redistribution or commercial-use rights.
 - Keep test runs enabled while validating changes to Piper, the voice, or audio processing.
-- Audio generation and the future Lampstand app integration are separate steps.
+- Audio generation and Lampstand app integration are separate steps; publishing these releases does not add playback to the app.
+- Before public distribution, verify the KJV source terms and the current Piper voice/model licence for the intended use.
