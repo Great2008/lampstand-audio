@@ -18,7 +18,7 @@ function speak(text, wav) {
     const p = spawn(PIPER, ["--model", MODEL, "--output_file", wav], { stdio: ["pipe", "ignore", "inherit"] });
     p.on("error", fail);
     p.on("close", (code) => (code === 0 ? ok() : fail(new Error(`Piper stopped with code ${code}`))));
-    p.stdin.end(text.replace(/\\s+/g, " ").trim() + "\n");
+    p.stdin.end(text.replace(/\s+/g, " ").trim() + "\n");
   });
 }
 async function synth(text, wav) {
@@ -89,10 +89,11 @@ catch { gh("release", "create", tag, "--title", BOOKS[b], "--notes", `Computer-g
 // Pick up where an earlier run stopped
 await mkdir("tmp", { recursive: true });
 let chapters = [];
-try {
+const assets = JSON.parse(gh("release", "view", tag, "--json", "assets")).assets;
+if (assets.some((a) => a.name === "manifest.json")) {
   gh("release", "download", tag, "-p", "manifest.json", "-D", "tmp", "--clobber");
   chapters = JSON.parse(await readFile("tmp/manifest.json", "utf8")).chapters;
-} catch { /* first run for this book */ }
+}
 
 const saveManifest = async () => {
   chapters.sort((x, y) => x.chapter - y.chapter);
