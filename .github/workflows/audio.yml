@@ -7,6 +7,13 @@ on:
       books:
         description: "Books to make: all, or numbers like 0-4,18,42 (0 = Genesis, 65 = Revelation)"
         default: "all"
+      chapters:
+        description: "Optional, for one book only: chapters like 1-5,23. Leave empty for the whole book"
+        default: ""
+      test:
+        description: "Test run: make files to download, do not publish"
+        type: boolean
+        default: false
 
 jobs:
   plan:
@@ -33,7 +40,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         book: ${{ fromJSON(needs.plan.outputs.books) }}
     steps:
@@ -43,10 +50,23 @@ jobs:
           node-version: 22
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: mkdir -p public && node scripts/fetch-bible.mjs
+      - name: Get Piper and the voice
+        run: |
+          curl -fsSL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar xz
+          mkdir -p voice
+          V=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alan/medium
+          curl -fsSL -o voice/en_GB-alan-medium.onnx "$V/en_GB-alan-medium.onnx"
+          curl -fsSL -o voice/en_GB-alan-medium.onnx.json "$V/en_GB-alan-medium.onnx.json"
+          echo "Piper is working." | ./piper/piper --model voice/en_GB-alan-medium.onnx --output_file /tmp/check.wav
+          ls -l /tmp/check.wav
       - name: Make book ${{ matrix.book }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PIPER_API_URL: ${{ secrets.PIPER_API_URL }}
-          PIPER_API_KEY: ${{ secrets.PIPER_API_KEY }}
-        run: node scripts/make-audio.mjs ${{ matrix.book }}
+          TEST: ${{ inputs.test && '1' || '0' }}
+        run: node scripts/make-audio.mjs ${{ matrix.book }} "${{ inputs.chapters }}"
+      - if: inputs.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-test-${{ matrix.book }}
+          path: out/
